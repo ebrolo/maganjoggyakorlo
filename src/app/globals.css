@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  interpolate-size: allow-keywords;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Fallback light palette */
+  --bg-canvas: #f6f5f1;
+  --bg-surface: #ffffff;
+  --bg-elevated: #efede7;
+  --bg-muted: #e6e3da;
+  --text-primary: #17181c;
+  --text-secondary: #4a4d57;
+  --text-muted: #6e7280;
+  --border-subtle: #dcd8cd;
+  --border-strong: #c2bdb0;
+  --accent: #1d4ed8;
+  --accent-soft: rgba(29, 78, 216, 0.11);
+  --accent-text: #1e40af;
+  --amber: #b45309;
+  --amber-soft: rgba(180, 83, 9, 0.12);
+  --emerald: #047857;
+  --emerald-soft: rgba(4, 120, 87, 0.12);
+  --rose: #be123c;
+  --rose-soft: rgba(190, 18, 60, 0.12);
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-canvas: light-dark(oklch(0.972 0.006 85), oklch(0.165 0.012 260));
+    --bg-surface: light-dark(oklch(0.995 0.002 85), oklch(0.205 0.014 260));
+    --bg-elevated: light-dark(oklch(0.945 0.008 85), oklch(0.245 0.016 260));
+    --bg-muted: light-dark(oklch(0.915 0.01 85), oklch(0.28 0.018 260));
+    --text-primary: light-dark(oklch(0.2 0.015 260), oklch(0.955 0.008 85));
+    --text-secondary: light-dark(oklch(0.4 0.016 260), oklch(0.78 0.012 260));
+    --text-muted: light-dark(oklch(0.53 0.015 260), oklch(0.64 0.014 260));
+    --border-subtle: light-dark(oklch(0.88 0.01 85), oklch(0.295 0.016 260));
+    --border-strong: light-dark(oklch(0.79 0.014 85), oklch(0.38 0.02 260));
+    --accent: light-dark(oklch(0.49 0.19 262), oklch(0.68 0.16 258));
+    --accent-soft: light-dark(oklch(0.49 0.19 262 / 0.1), oklch(0.68 0.16 258 / 0.16));
+    --accent-text: light-dark(oklch(0.42 0.18 262), oklch(0.8 0.12 255));
+    --amber: light-dark(oklch(0.56 0.16 62), oklch(0.78 0.15 72));
+    --amber-soft: light-dark(oklch(0.56 0.16 62 / 0.12), oklch(0.78 0.15 72 / 0.16));
+    --emerald: light-dark(oklch(0.52 0.15 162), oklch(0.75 0.15 162));
+    --emerald-soft: light-dark(oklch(0.52 0.15 162 / 0.12), oklch(0.75 0.15 162 / 0.16));
+    --rose: light-dark(oklch(0.53 0.2 18), oklch(0.73 0.18 18));
+    --rose-soft: light-dark(oklch(0.53 0.2 18 / 0.11), oklch(0.73 0.18 18 / 0.17));
+  }
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Modern typography wrapping (improve-text-layout-and-legibility) */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+p,
+blockquote,
+li,
+.pretty-text {
+  text-wrap: pretty;
+}
+
+/* Modal scroll containment (prevent-page-scroll-under-modal-dialog + animate-to-from-top-layer) */
+dialog:modal {
+  overscroll-behavior: contain;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  transform-origin: center;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out),
+    overlay 180ms var(--ease-out) allow-discrete,
+    display 180ms var(--ease-out) allow-discrete;
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(10, 12, 18, 0.62);
+  backdrop-filter: blur(4px);
+}
+
+/* Tactile press feedback (Emil Kowalski) */
+.pressable {
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    opacity 150ms ease;
+}
+
+.pressable:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift:hover:not(:disabled) {
+    border-color: var(--border-strong);
+  }
+}
+
+/* Responsive comparison table (responsive-table) */
+.matrix-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(72vh, 680px);
+  container-type: inline-size;
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  background: var(--bg-surface);
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.matrix-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 3;
+}
+
+.matrix-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 2;
+  background: var(--bg-elevated);
+}
+
+@container (width < 720px) {
+  .matrix-table,
+  .matrix-table thead,
+  .matrix-table tbody,
+  .matrix-table tr,
+  .matrix-table th,
+  .matrix-table td {
+    display: block;
+  }
+
+  .matrix-table thead {
+    display: none;
+  }
+
+  .matrix-table tr {
+    border-bottom: 2px solid var(--border-subtle);
+    padding-bottom: 0.5rem;
+  }
+
+  .matrix-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    inset-inline-start: auto;
+    z-index: 2;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .matrix-table td[data-col-label]::before {
+    content: attr(data-col-label);
+    display: inline-block;
+    min-inline-size: 4.5rem;
+    font-weight: 700;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-text);
+    margin-inline-end: 0.5rem;
+  }
+}
+
+/* Tablist accessible selection indicator (tabs WCAG 1.4.1) */
+[role="tab"] {
+  position: relative;
+}
+
+[role="tab"][aria-selected="true"] {
+  color: var(--accent-text);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0.5rem 0;
+    border-block-end: 3px solid var(--accent);
+    border-radius: 999px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    interpolate-size: numeric-only;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
